@@ -1,0 +1,48 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+pkgname=alcard-camera
+pkgver=0.1.0
+pkgrel=12
+pkgdesc="Fullscreen Cardputer camera and gallery"
+url="https://github.com/IncubusElster/alcard"
+arch="aarch64"
+license="GPL-3.0-or-later"
+depends="alsa-utils setpriv xdg-user-dirs pulseaudio-utils libcamera-raspberrypi libcamera-ipa libcamera-gstreamer gstreamer-tools gst-plugins-base gst-plugins-good gst-plugins-bad libxkbcommon"
+replaces="alcard-shell<0.1.0-r15"
+makedepends="cargo pkgconf libxkbcommon-dev gstreamer-dev gst-plugins-base-dev"
+options="!strip net"
+_commit=9b5f6a630fe0219cb285caff572905610fd398d4
+_libs=1f300cfe30bf0db636458c219e7abb087abff793
+source="alcard-camera-$_commit.tar alcairn-libs-$_libs.tar"
+builddir="$srcdir/alcard-camera-$_commit"
+_target="${CARGO_TARGET_DIR:-$builddir/target}"
+
+prepare() {
+    default_prepare
+    rmdir "$builddir/vendor/alcairn-libs"
+    mv "$srcdir/alcairn-libs-$_libs" "$builddir/vendor/alcairn-libs"
+}
+
+build() {
+    cargo build --release --locked --target-dir "$_target" --bin alcard-camera
+    ${CC:-cc} $CPPFLAGS $CFLAGS -fPIC -shared data/capture-clock.c -o libgstalcardcamera.so \
+        $LDFLAGS $(pkg-config --cflags --libs gstreamer-base-1.0)
+}
+
+check() {
+    test -s "$builddir/libgstalcardcamera.so" && test -x "$_target/release/alcard-camera" && sh -n "$builddir/data/pipeline"
+}
+
+package() {
+    install -Dm755 "$builddir/libgstalcardcamera.so" "$pkgdir/usr/lib/gstreamer-1.0/libgstalcardcamera.so"
+    install -Dm755 "$_target/release/alcard-camera" "$pkgdir/usr/bin/alcard-camera"
+    install -Dm755 "$builddir/data/pipeline" "$pkgdir/usr/libexec/alcard/camera-pipeline"
+    install -Dm644 "$builddir/data/video.yaml" "$pkgdir/usr/share/alcard/camera/video.yaml"
+    install -Dm644 "$builddir/data/still.yaml" "$pkgdir/usr/share/alcard/camera/still.yaml"
+    install -Dm644 "$builddir/data/alcard-camera.png" "$pkgdir/usr/share/icons/hicolor/24x24/apps/alcard-camera.png"
+    install -Dm644 "$builddir/data/alcard-camera.desktop" "$pkgdir/usr/share/applications/alcard-camera.desktop"
+    install -Dm644 "$builddir/data/70-alcard-camera.rules" "$pkgdir/usr/lib/udev/rules.d/70-alcard-camera.rules"
+}
+sha512sums="
+d926010639863807282749d85749a611dcfdf25e4d5a06832f1ac02222630319b19103f5cc230fb8dbc325a67e395bbf41303650784e21a5c137633d6dd9852d  alcard-camera-9b5f6a630fe0219cb285caff572905610fd398d4.tar
+adbaba14bb437438173df02fbda65c5677c7afc83fb71724ca7d09278950e6577fca01a242073e200071b23a33f112953db26d019c297c69b89b40d09439ab48  alcairn-libs-1f300cfe30bf0db636458c219e7abb087abff793.tar
+"

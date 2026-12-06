@@ -1,0 +1,62 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+pkgname=alcard-hello
+pkgver=0.1.0
+pkgrel=32
+pkgdesc="Alcard firstboot TUI and local account setup backend"
+url="https://github.com/IncubusElster/alcard"
+arch="aarch64"
+license="GPL-3.0-or-later"
+depends="openssh openssh-server-common-openrc xdg-user-dirs alpine-base alpine-conf openrc doas shadow tzdata kbd-bkeymaps musl-locales kbd dbus>=1.16.2 dbus-openrc networkmanager networkmanager-openrc networkmanager-cli networkmanager-wifi bluez brightnessctl chrony chrony-openrc"
+replaces="alcard-shell<0.1.0-r9"
+install="$pkgname.post-upgrade"
+makedepends="cargo pkgconf"
+options="!strip net"
+_commit=ad8366b84b71fb9742ad6be8271a0695acc545b0
+_libs=1f300cfe30bf0db636458c219e7abb087abff793
+source="alcard-settings-$_commit.tar alcairn-libs-$_libs.tar"
+builddir="$srcdir/alcard-settings-$_commit"
+_target="${CARGO_TARGET_DIR:-$builddir/target}"
+
+prepare() {
+    default_prepare
+    rmdir "$builddir/vendor/alcairn-libs"
+    mv "$srcdir/alcairn-libs-$_libs" "$builddir/vendor/alcairn-libs"
+}
+
+build() {
+    cargo build --release --locked --target-dir "$_target" --manifest-path rust/Cargo.toml -p alcard-settings -p alcard-setupd --bins
+}
+
+check() {
+    test -s "$_target/release/alcard-settings" || return 1
+    test -s "$_target/release/alcard-setupd" || return 1
+    sh -n "$builddir/scripts/hello/tty1-dispatch" || return 1
+    sh -n "$builddir/scripts/hello/firstboot-init" || return 1
+    sh -n "$builddir/scripts/hello/start-session" || return 1
+    test -s "$builddir/scripts/hello/alcard-greetd.toml" || return 1
+    test -s "$builddir/scripts/pam/alcard-greetd.alpine" || return 1
+}
+package() {
+    for palette in "$builddir"/themes/*.toml; do
+        install -Dm644 "$palette" "$pkgdir/usr/share/alcard/themes/${palette##*/}" || return 1
+    done
+    install -Dm644 "$builddir/scripts/hello/alcard-user-dirs.sh" "$pkgdir/etc/profile.d/alcard-user-dirs.sh"
+    install -Dm644 "$builddir/scripts/radios/org.bluez.service" "$pkgdir/etc/dbus-1/system-services/org.bluez.service"
+    install -Dm644 "$builddir/scripts/radios/bluetooth.conf" "$pkgdir/etc/alcard/bluetooth.conf"
+    install -Dm644 "$builddir/scripts/hello/alcard-settings.desktop" "$pkgdir/usr/share/applications/alcard-settings.desktop"
+    install -Dm755 "$_target/release/alcard-settings" "$pkgdir/usr/bin/alcard-settings"
+    install -Dm700 "$_target/release/alcard-setupd" "$pkgdir/usr/sbin/alcard-setupd"
+    install -Dm755 "$builddir/scripts/hello/battery-guard" "$pkgdir/usr/libexec/alcard/battery-guard"
+    install -Dm755 "$builddir/scripts/hello/alcard-battery.initd" "$pkgdir/etc/init.d/alcard-battery"
+    install -d "$pkgdir/etc/runlevels/default"
+    ln -s /etc/init.d/alcard-battery "$pkgdir/etc/runlevels/default/alcard-battery"
+    install -Dm755 "$builddir/scripts/hello/tty1-dispatch" "$pkgdir/usr/libexec/alcard/tty1-dispatch"
+    install -Dm700 "$builddir/scripts/hello/firstboot-init" "$pkgdir/usr/libexec/alcard/firstboot-init"
+    install -Dm755 "$builddir/scripts/hello/start-session" "$pkgdir/usr/libexec/alcard/start-session"
+    install -Dm644 "$builddir/scripts/hello/alcard-greetd.toml" "$pkgdir/etc/greetd/alcard.toml"
+    install -Dm644 "$builddir/scripts/pam/alcard-greetd.alpine" "$pkgdir/etc/pam.d/alcard-greetd"
+}
+sha512sums="
+d37f49faa3773e6d208886275416399afdda03e0c94c23ed9ea2778605042d3e928a71b51eb6ff035fbd5502e3a160ab3abb27b1ee3b7e46ef7e8129506c2a14  alcard-settings-ad8366b84b71fb9742ad6be8271a0695acc545b0.tar
+adbaba14bb437438173df02fbda65c5677c7afc83fb71724ca7d09278950e6577fca01a242073e200071b23a33f112953db26d019c297c69b89b40d09439ab48  alcairn-libs-1f300cfe30bf0db636458c219e7abb087abff793.tar
+"

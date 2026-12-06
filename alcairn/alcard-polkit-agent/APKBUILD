@@ -1,0 +1,39 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+pkgname=alcard-polkit-agent
+pkgver=0.1.0
+pkgrel=10
+pkgdesc="Alcard graphical polkit authentication agent for elogind sessions"
+url="https://github.com/IncubusElster/alcard"
+arch="aarch64"
+license="GPL-3.0-or-later"
+# The no-elogind polkit provider cannot track our Unix login sessions.
+depends="polkit-elogind glib libxkbcommon"
+makedepends="cargo pkgconf libxkbcommon-dev glib-dev polkit-elogind-dev"
+options="!strip net"
+_commit=50c748f7c81699bc78892bae361e8ec4df3b2a08
+_libs=1f300cfe30bf0db636458c219e7abb087abff793
+source="alcard-polkit-agent-$_commit.tar alcairn-libs-$_libs.tar"
+builddir="$srcdir/alcard-polkit-agent-$_commit"
+_target="${CARGO_TARGET_DIR:-$builddir/target}"
+
+prepare() {
+    default_prepare
+    rmdir "$builddir/vendor/alcairn-libs"
+    mv "$srcdir/alcairn-libs-$_libs" "$builddir/vendor/alcairn-libs"
+}
+
+build() {
+    cargo build --release --locked --target-dir "$_target" --bin alcard-polkit-agent
+}
+
+check() {
+    test -x "$_target/release/alcard-polkit-agent"
+}
+
+package() {
+    install -Dm755 "$_target/release/alcard-polkit-agent" "$pkgdir/usr/bin/alcard-polkit-agent"
+}
+sha512sums="
+6f6f1375788c05c14617027689e6293d6997abd5a653890455632fc5aaac42ac5992b2602c10e18d223b4b8f86bf14170ff8551ab72730771eaa75d876d9acba  alcard-polkit-agent-50c748f7c81699bc78892bae361e8ec4df3b2a08.tar
+adbaba14bb437438173df02fbda65c5677c7afc83fb71724ca7d09278950e6577fca01a242073e200071b23a33f112953db26d019c297c69b89b40d09439ab48  alcairn-libs-1f300cfe30bf0db636458c219e7abb087abff793.tar
+"

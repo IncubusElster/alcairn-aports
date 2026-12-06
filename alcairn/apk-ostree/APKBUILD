@@ -1,0 +1,37 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+pkgname=apk-ostree
+pkgver=0.1.0
+pkgrel=17
+pkgdesc="Atomic Alpine deployment management for Alcard"
+url="https://github.com/IncubusElster/alcard"
+arch="aarch64"
+license="GPL-3.0-or-later"
+depends="ostree apk-tools openrc dbus dbus-daemon-launch-helper patch mkinitfs cpio bubblewrap coreutils util-linux curl"
+makedepends="cargo pkgconf"
+options="!strip net"
+_commit=73892c90b9c821c159a42adad82c9924f361d254
+source="apk-ostree-$_commit.tar"
+builddir="$srcdir/apk-ostree-$_commit"
+_target="${CARGO_TARGET_DIR:-$builddir/target}"
+
+build() {
+    cargo build --release --locked --target-dir "$_target" --bin apk-ostree
+}
+
+check() {
+    "$_target/release/apk-ostree" --version
+}
+
+package() {
+    install -Dm755 "$builddir/packaging/apk/apk-ostree/alcard-enroll-rc" "$pkgdir/usr/sbin/alcard-enroll-rc"
+    install -Dm755 "$builddir/packaging/apk/apk-ostree/apk-wrapper" "$pkgdir/usr/libexec/apk-ostree/wrappers/apk"
+    install -Dm644 "$builddir/packaging/apk/apk-ostree/org.alcard.ApkOstree1.service" "$pkgdir/usr/share/dbus-1/system-services/org.alcard.ApkOstree1.service"
+    install -Dm644 "$builddir/packaging/apk/apk-ostree/org.alcard.ApkOstree1.conf" "$pkgdir/usr/share/dbus-1/system.d/org.alcard.ApkOstree1.conf"
+    install -Dm755 "$builddir/packaging/apk/apk-ostree/apk-ostreed" "$pkgdir/etc/init.d/apk-ostreed"
+    install -Dm755 "$builddir/packaging/apk/apk-ostree/apk-ostree-automatic" "$pkgdir/etc/periodic/daily/apk-ostree"
+    install -Dm755 "$builddir/packaging/apk/apk-ostree/apk-ostree-finalize" "$pkgdir/etc/init.d/apk-ostree-finalize"
+    install -Dm755 "$_target/release/apk-ostree" "$pkgdir/usr/bin/apk-ostree"
+}
+sha512sums="
+06920bf587fa4ab85401b3466c870f9df5c5733f052c6f09adfe447627211ef55d3549d60a110c2220336dd3051096f095782ed775692038ea2cec3ed4dfdd9f  apk-ostree-73892c90b9c821c159a42adad82c9924f361d254.tar
+"
