@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 pkgname=alcard-keys
 pkgver=0.1.0
-pkgrel=0
+pkgrel=1
 pkgdesc="Alcard APK and OSTree release verification keys"
 url="https://github.com/IncubusElster/alcard"
 arch="noarch"
