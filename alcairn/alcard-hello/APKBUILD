@@ -24,6 +24,9 @@ prepare() {
 }
 
 build() {
+    # Keep the release profile used by the standalone application build.
+    unset CARGO_PROFILE_RELEASE_OPT_LEVEL CARGO_PROFILE_RELEASE_PANIC CARGO_PROFILE_RELEASE_CODEGEN_UNITS
+    unset CARGO_PROFILE_RELEASE_LTO RUSTFLAGS
     cargo build --release --locked --target-dir "$_target" --manifest-path rust/Cargo.toml -p alcard-settings -p alcard-setupd --bins
 }
 
@@ -37,7 +40,7 @@ check() {
     test -s "$builddir/scripts/pam/alcard-greetd.alpine" || return 1
 }
 package() {
-    for palette in "$builddir"/themes/*.toml; do
+    for palette in "$builddir"/vendor/alcairn-libs/rust/crates/alcard-settings-core/themes/*.toml; do
         install -Dm644 "$palette" "$pkgdir/usr/share/alcard/themes/${palette##*/}" || return 1
     done
     install -Dm644 "$builddir/scripts/hello/alcard-user-dirs.sh" "$pkgdir/etc/profile.d/alcard-user-dirs.sh"

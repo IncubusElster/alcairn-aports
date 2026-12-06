@@ -23,6 +23,9 @@ prepare() {
 }
 
 build() {
+    # Keep the release profile used by the standalone application build.
+    unset CARGO_PROFILE_RELEASE_OPT_LEVEL CARGO_PROFILE_RELEASE_PANIC CARGO_PROFILE_RELEASE_CODEGEN_UNITS
+    unset CARGO_PROFILE_RELEASE_LTO RUSTFLAGS
     cargo build --release --locked --target-dir "$_target" --bin alcard-polkit-agent
 }
 

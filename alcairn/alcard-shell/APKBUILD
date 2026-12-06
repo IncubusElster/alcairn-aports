@@ -22,6 +22,9 @@ prepare() {
 }
 
 build() {
+    # Keep the release profile used by the standalone application build.
+    unset CARGO_PROFILE_RELEASE_OPT_LEVEL CARGO_PROFILE_RELEASE_PANIC CARGO_PROFILE_RELEASE_CODEGEN_UNITS
+    unset CARGO_PROFILE_RELEASE_LTO RUSTFLAGS
     cargo build --release --locked --target-dir "$_target" --bin alcard-shell --bin alcard-radio-helper
 }
 
@@ -33,8 +36,9 @@ check() {
 
 package() {
     local icon name
-    for icon in "$builddir"/vendor/alcairn-libs/assets/icons/solid/*/*.png "$builddir"/vendor/alcairn-libs/assets/icons/outline/*/*.png "$builddir"/vendor/alcairn-libs/assets/icons/status/*.png; do
-        name=${icon#"$builddir/vendor/alcairn-libs/assets/icons/"}
+    local icons="$builddir/vendor/alcairn-libs/assets/icons"
+    for icon in "$icons"/solid/*/*.png "$icons"/outline/*/*.png "$icons"/status/*.png; do
+        name=${icon#"$icons/"}
         install -Dm644 "$icon" "$pkgdir/usr/share/alcard/icons/$name"
     done
     install -Dm755 "$_target/release/alcard-shell" "$pkgdir/usr/bin/alcard-shell"
