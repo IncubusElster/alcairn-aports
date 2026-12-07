@@ -1,0 +1,57 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+pkgname=alcard-desktop-shell
+pkgver=0.1.0
+pkgrel=37
+pkgdesc="Alcard Shell login session with polkit, locker and Foot fallback"
+url="https://github.com/IncubusElster/alcard"
+arch="aarch64"
+license="GPL-3.0-or-later"
+depends="xdg-desktop-portal xdg-document-portal flatpak alcard-shell=0.1.0-r25 alcard-polkit-agent=0.1.0-r10 alcard-lock=0.1.0-r9 alcard-desktop-minimal=0.1.0-r7 greetd greetd-agreety labwc>=0.20.0 kanshi setpriv flock pipewire wireplumber pipewire-pulse pipewire-alsa"
+makedepends="cargo pkgconf"
+options="!strip net"
+_commit=b0dfce4300ba2e1d4a96429573c5c26fdb1c1af6
+source="alcard-$_commit.tar"
+builddir="$srcdir/alcard-$_commit"
+_target="${CARGO_TARGET_DIR:-$builddir/target}"
+
+build() {
+    unset CARGO_PROFILE_RELEASE_OPT_LEVEL CARGO_PROFILE_RELEASE_PANIC CARGO_PROFILE_RELEASE_CODEGEN_UNITS
+    unset CARGO_PROFILE_RELEASE_LTO RUSTFLAGS
+    cargo build --manifest-path rust/apps/alcard-filechooser/Cargo.toml --release --locked \
+        --target-dir "$_target" --bin alcard-filechooser
+}
+
+check() {
+    sh -n "$builddir/scripts/wayland/shell-session" || return 1
+    sh -n "$builddir/scripts/wayland/session-client" || return 1
+    sh -n "$builddir/scripts/wayland/audio-session" || return 1
+    sh -n "$builddir/scripts/wayland/autostart" || return 1
+    test -s "$builddir/scripts/wayland/rc.xml" || return 1
+    test -s "$builddir/scripts/wayland/environment"
+}
+
+package() {
+    install -Dm755 "$_target/release/alcard-filechooser" "$pkgdir/usr/libexec/alcard/alcard-filechooser"
+    install -Dm644 "$builddir/scripts/wayland/alcard.portal" "$pkgdir/usr/share/xdg-desktop-portal/portals/alcard.portal"
+    install -Dm644 "$builddir/scripts/wayland/alcard-portals.conf" "$pkgdir/usr/share/xdg-desktop-portal/alcard-portals.conf"
+    install -Dm644 "$builddir/scripts/wayland/org.freedesktop.impl.portal.desktop.alcard.service" "$pkgdir/usr/share/dbus-1/services/org.freedesktop.impl.portal.desktop.alcard.service"
+    local name
+    for name in vc4-hdmi.conf HiFi.conf; do
+        install -Dm644 "$builddir/scripts/wayland/vc4-hdmi/$name" "$pkgdir/usr/share/alsa/ucm2/conf.d/vc4-hdmi/$name"
+    done
+    install -Dm755 "$builddir/scripts/wayland/restore-pointer" "$pkgdir/usr/libexec/alcard/restore-pointer"
+    for arrow in default left_ptr; do
+        install -Dm644 "$builddir/scripts/wayland/startup.xcursor" "$pkgdir/usr/share/alcard/startup-pointer/cursors/$arrow"
+    done
+    install -Dm755 "$builddir/scripts/wayland/shell-session" "$pkgdir/usr/libexec/alcard/shell-session"
+    install -Dm755 "$builddir/scripts/wayland/session-client" "$pkgdir/usr/libexec/alcard/session-client"
+    install -Dm755 "$builddir/scripts/wayland/audio-session" "$pkgdir/usr/libexec/alcard/audio-session"
+    install -Dm644 "$builddir/scripts/wayland/kanshi.conf" "$pkgdir/etc/alcard/kanshi.conf"
+    install -Dm644 "$builddir/scripts/wayland/rc.xml" "$pkgdir/etc/alcard/labwc-shell/rc.xml"
+    install -Dm644 "$builddir/scripts/wayland/foot-window.ini" "$pkgdir/etc/alcard/xdg/foot/foot.ini"
+    install -Dm644 "$builddir/scripts/wayland/environment" "$pkgdir/etc/alcard/labwc-shell/environment"
+    install -Dm755 "$builddir/scripts/wayland/autostart" "$pkgdir/etc/alcard/labwc-shell/autostart"
+}
+sha512sums="
+97fc74c5c15d19cb1c973b223656c7a55d9da88b527832009de6a0ae8567c8d00096d5da1fce03c6b961aec7246d9354b810791d29a196ceff07b0481d836508  alcard-b0dfce4300ba2e1d4a96429573c5c26fdb1c1af6.tar
+"
