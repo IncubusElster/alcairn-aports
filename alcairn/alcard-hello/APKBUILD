@@ -7,7 +7,7 @@ url="https://github.com/IncubusElster/alcard"
 arch="aarch64"
 license="GPL-3.0-or-later"
 depends="openssh openssh-server-common-openrc xdg-user-dirs alpine-base alpine-conf openrc doas shadow tzdata kbd-bkeymaps musl-locales kbd dbus>=1.16.2 dbus-openrc networkmanager networkmanager-openrc networkmanager-cli networkmanager-wifi bluez brightnessctl chrony chrony-openrc"
-replaces="alcard-shell<0.1.0-r9"
+replaces="alcard-shell<0.1.0-r9 bluez"
 install="$pkgname.post-upgrade"
 makedepends="cargo pkgconf"
 options="!strip net"
@@ -45,9 +45,10 @@ package() {
     done
     install -Dm644 "$builddir/scripts/hello/alcard-user-dirs.sh" "$pkgdir/etc/profile.d/alcard-user-dirs.sh"
     install -Dm644 "$builddir/scripts/radios/org.bluez.service" "$pkgdir/etc/dbus-1/system-services/org.bluez.service"
-    # The system bus reads /etc, but its setuid activation helper searches /usr/local first.
-    mkdir -p "$pkgdir/usr/local/share/dbus-1/system-services"
-    ln -s /etc/dbus-1/system-services/org.bluez.service "$pkgdir/usr/local/share/dbus-1/system-services/org.bluez.service"
+    # Both the system bus and its launch helper must start the OpenRC-compatible service.
+    # Alpine bluez installs a systemd-only stub at the vendor path (Exec=/bin/false).
+    mkdir -p "$pkgdir/usr/share/dbus-1/system-services"
+    ln -s /etc/dbus-1/system-services/org.bluez.service "$pkgdir/usr/share/dbus-1/system-services/org.bluez.service"
     install -Dm644 "$builddir/scripts/radios/bluetooth.conf" "$pkgdir/etc/alcard/bluetooth.conf"
     install -Dm644 "$builddir/scripts/hello/alcard-settings.desktop" "$pkgdir/usr/share/applications/alcard-settings.desktop"
     install -Dm755 "$_target/release/alcard-settings" "$pkgdir/usr/bin/alcard-settings"
