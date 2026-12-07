@@ -2,11 +2,11 @@
 
 [English](README.md)
 
-В `alcairn/` находятся рецепты Alpine для Camera, Shell, Settings/Hello, PAM Locker, агента polkit, apk-ostree, его OCI-помощника и публичных ключей Alcard. Приложения собираются в Alpine aarch64 с нативным Rust, alpine-sdk и пакетами разработки, указанными в рецептах. Пакет сеанса Cardputer собирает диалог выбора файлов и устанавливает файлы сеанса из закреплённого коммита Alcard. Пакет ключей имеет архитектуру noarch.
+В `alcairn/` находятся рецепты Alpine для Camera, Shell, Settings/Hello, PAM Locker, агента polkit, apk-ostree, его OCI-помощника и публичных ключей Alcard. Приложения собираются в Alpine aarch64 с нативным Rust, alpine-sdk и пакетами разработки, указанными в рецептах. Пакет сеанса Cardputer собирает диалог выбора файлов и устанавливает файлы сеанса из закреплённых ревизий alcard-session и alcairn-libs. Пакет ключей имеет архитектуру noarch.
 
 ## Сборка и подпись
 
-Передайте `prepare-sources.py` локальный каталог с Git-репозиториями `alcard`, `alcairn-libs`, `alcard-camera`, `alcard-shell`, `alcard-settings`, `alcard-lock`, `alcard-polkit-agent` и `apk-ostree`. Выполните команды из этого репозитория под пользователем abuild с настроенными ключами подписи. Для подготовки исходников нужны Git и Python 3.11 или новее.
+Передайте `prepare-sources.py` локальный каталог с Git-репозиториями `alcard-session`, `alcairn-libs`, `alcard-camera`, `alcard-shell`, `alcard-settings`, `alcard-lock`, `alcard-polkit-agent` и `apk-ostree`. Выполните команды из этого репозитория под пользователем abuild с настроенными ключами подписи. Для подготовки исходников нужны Git и Python 3.11 или новее.
 
 ```sh
 python3 prepare-sources.py /path/to/source-repositories

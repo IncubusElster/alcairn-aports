@@ -2,11 +2,11 @@
 
 [Русский](README.ru.md)
 
-The `alcairn/` repository contains Alpine APKBUILDs for Camera, Shell, Settings/Hello, the PAM locker, the polkit agent, apk-ostree, its optional OCI helper, and the public Alcard keys. Build the applications on Alpine aarch64 with a native Rust toolchain, alpine-sdk and the development packages declared in each recipe. The Cardputer session package builds the file chooser and installs the session assets from a pinned Alcard commit. The key package is architecture-independent.
+The `alcairn/` repository contains Alpine APKBUILDs for Camera, Shell, Settings/Hello, the PAM locker, the polkit agent, apk-ostree, its optional OCI helper, and the public Alcard keys. Build the applications on Alpine aarch64 with a native Rust toolchain, alpine-sdk and the development packages declared in each recipe. The Cardputer session package builds the file chooser and installs the session assets from the pinned alcard-session repository and its alcairn-libs revision. The key package is architecture-independent.
 
 ## Build and sign
 
-The local directory passed to `prepare-sources.py` must contain the Git repositories named `alcard`, `alcairn-libs`, `alcard-camera`, `alcard-shell`, `alcard-settings`, `alcard-lock`, `alcard-polkit-agent`, and `apk-ostree`. Run the following commands from this checkout as an abuild user with configured signing keys. Python 3.11 or newer and Git are required to prepare the sources.
+The local directory passed to `prepare-sources.py` must contain the Git repositories named `alcard-session`, `alcairn-libs`, `alcard-camera`, `alcard-shell`, `alcard-settings`, `alcard-lock`, `alcard-polkit-agent`, and `apk-ostree`. Run the following commands from this checkout as an abuild user with configured signing keys. Python 3.11 or newer and Git are required to prepare the sources.
 
 ```sh
 python3 prepare-sources.py /path/to/source-repositories

@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 pkgname=alcard-desktop-shell
 pkgver=0.1.0
-pkgrel=37
+pkgrel=38
 pkgdesc="Alcard Shell login session with polkit, locker and Foot fallback"
 url="https://github.com/IncubusElster/alcard"
 arch="aarch64"
@@ -9,10 +9,17 @@ license="GPL-3.0-or-later"
 depends="xdg-desktop-portal xdg-document-portal flatpak alcard-shell=0.1.0-r25 alcard-polkit-agent=0.1.0-r10 alcard-lock=0.1.0-r9 alcard-desktop-minimal=0.1.0-r7 greetd greetd-agreety labwc>=0.20.0 kanshi setpriv flock pipewire wireplumber pipewire-pulse pipewire-alsa"
 makedepends="cargo pkgconf"
 options="!strip net"
-_commit=b0dfce4300ba2e1d4a96429573c5c26fdb1c1af6
-source="alcard-$_commit.tar"
-builddir="$srcdir/alcard-$_commit"
+_commit=7936a92fe032194663805e31701dfe45f901ef38
+_libs=1f300cfe30bf0db636458c219e7abb087abff793
+source="alcard-session-$_commit.tar alcairn-libs-$_libs.tar"
+builddir="$srcdir/alcard-session-$_commit"
 _target="${CARGO_TARGET_DIR:-$builddir/target}"
+
+prepare() {
+    default_prepare
+    rmdir "$builddir/vendor/alcairn-libs"
+    mv "$srcdir/alcairn-libs-$_libs" "$builddir/vendor/alcairn-libs"
+}
 
 build() {
     unset CARGO_PROFILE_RELEASE_OPT_LEVEL CARGO_PROFILE_RELEASE_PANIC CARGO_PROFILE_RELEASE_CODEGEN_UNITS
@@ -53,5 +60,6 @@ package() {
     install -Dm755 "$builddir/scripts/wayland/autostart" "$pkgdir/etc/alcard/labwc-shell/autostart"
 }
 sha512sums="
-97fc74c5c15d19cb1c973b223656c7a55d9da88b527832009de6a0ae8567c8d00096d5da1fce03c6b961aec7246d9354b810791d29a196ceff07b0481d836508  alcard-b0dfce4300ba2e1d4a96429573c5c26fdb1c1af6.tar
+3918a8db3254f1290ce2f545afdddc669d691f4c36cff04500421c5ba6fdfdcd39f23b85e58284b203c42e63c8e2e2a157024ff88b515e3928a2882bc735a856  alcard-session-7936a92fe032194663805e31701dfe45f901ef38.tar
+adbaba14bb437438173df02fbda65c5677c7afc83fb71724ca7d09278950e6577fca01a242073e200071b23a33f112953db26d019c297c69b89b40d09439ab48  alcairn-libs-1f300cfe30bf0db636458c219e7abb087abff793.tar
 "
