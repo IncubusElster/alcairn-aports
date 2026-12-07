@@ -1,16 +1,16 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 pkgname=apk-ostree-oci
-pkgver=1.16.11
-pkgrel=5
+pkgver=1.17.5
+pkgrel=0
 pkgdesc="OSTree native container transport for apk-ostree"
 url="https://github.com/bootc-dev/bootc"
 arch="aarch64"
 license="GPL-3.0-or-later AND (MIT OR Apache-2.0)"
 depends="skopeo ostree umoci"
 makedepends="cargo rust git pkgconf build-base ostree-dev glib-dev openssl-dev zstd-dev zlib-dev fuse3-dev util-linux-dev linux-headers clang-dev"
-_project_commit=73892c90b9c821c159a42adad82c9924f361d254
-_commit=add7a909584c832c563bdc3a45c61e42f736ecf2
-source="bootc-$_commit.tar.gz::https://codeload.github.com/containers/bootc/tar.gz/$_commit
+_project_commit=e19a990c4417f679d02abc332dcfd9f2b8189656
+_commit=ddac66f78d36769b568cd46fd3fc90c0489508a9
+source="bootc-$_commit.tar.gz::https://codeload.github.com/bootc-dev/bootc/tar.gz/$_commit
     apk-ostree-$_project_commit.tar"
 builddir="$srcdir/bootc-$_commit"
 options="net"
@@ -18,7 +18,6 @@ options="net"
 prepare() {
     local glue="$srcdir/apk-ostree-$_project_commit/packaging/apk/apk-ostree-oci"
     patch -p1 -i "$glue/encapsulate-options.patch"
-    patch -p1 -i "$glue/rustix-musl.patch"
     install -Dm644 "$glue/alcard-container.rs" crates/ostree-ext/src/bin/alcard-container.rs
 }
 
@@ -37,6 +36,6 @@ package() {
     done
 }
 sha512sums="
-9e478ee3f2d0a79fba5672df336c93fa928f1db6fe112ed06a9ae8e8a951d84d84f3379cace9821d8463d268f13c0bdc2eade8eff91ec0407d260497e3140fb2  bootc-add7a909584c832c563bdc3a45c61e42f736ecf2.tar.gz
-06920bf587fa4ab85401b3466c870f9df5c5733f052c6f09adfe447627211ef55d3549d60a110c2220336dd3051096f095782ed775692038ea2cec3ed4dfdd9f  apk-ostree-73892c90b9c821c159a42adad82c9924f361d254.tar
+e4b8475d869569ee4ba2d847476714e55bfa6b586ab092eaaea3bc59870c9c0c0b1c1d383b09da6fc2b09d11c6dca48ba86e6c9293db0dc1c4f500ded3c7e59b  bootc-ddac66f78d36769b568cd46fd3fc90c0489508a9.tar.gz
+b8296dabf7aa1a61c0c68ced47363bba47ff8586ac0b64079945aae6dd1851c4be85a01671ce173c8a489bcd9b5e55e130836e74cf1e77de39d60eff5891bdca  apk-ostree-e19a990c4417f679d02abc332dcfd9f2b8189656.tar
 "

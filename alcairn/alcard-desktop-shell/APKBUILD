@@ -1,17 +1,17 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 pkgname=alcard-desktop-shell
 pkgver=0.1.0
-pkgrel=41
+pkgrel=42
 pkgdesc="Alcard Shell login session with polkit, locker and Foot fallback"
 url="https://github.com/IncubusElster/alcard"
 arch="aarch64"
 license="GPL-3.0-or-later"
-depends="xdg-desktop-portal xdg-document-portal flatpak alcard-shell=0.1.0-r25 alcard-polkit-agent=0.1.0-r10 alcard-lock=0.1.0-r9 mesa-dri-gallium mesa-egl mesa-gles foot>=1.27.0 dbus elogind eudev eudev-openrc udev-init-scripts-openrc xkeyboard-config alcard-fonts-gui=0.1.0-r0 greetd greetd-agreety labwc>=0.20.0 kanshi setpriv flock pipewire wireplumber pipewire-pulse pipewire-alsa"
+depends="xdg-desktop-portal xdg-document-portal flatpak alcard-shell=0.1.0-r26 alcard-polkit-agent=0.1.0-r11 alcard-lock=0.1.0-r10 mesa-dri-gallium mesa-egl mesa-gles foot>=1.27.0 dbus elogind eudev eudev-openrc udev-init-scripts-openrc xkeyboard-config alcard-fonts-gui=0.1.0-r0 greetd greetd-agreety labwc>=0.20.0 kanshi setpriv flock pipewire wireplumber pipewire-pulse pipewire-alsa"
 replaces="alcard-desktop-minimal"
 makedepends="cargo pkgconf"
 options="!strip net"
-_commit=295fa9c97c6797dcf136a4d0f2bb9c7b24666b4e
-_libs=1f300cfe30bf0db636458c219e7abb087abff793
+_commit=35ebb8ecd253c044ddecab5b6e67c3d0fad84087
+_libs=ee0e0fe6ca3739d998b0236b755549824a9c7973
 source="alcard-session-$_commit.tar alcairn-libs-$_libs.tar"
 builddir="$srcdir/alcard-session-$_commit"
 _target="${CARGO_TARGET_DIR:-$builddir/target}"
@@ -63,6 +63,6 @@ package() {
     install -Dm755 "$builddir/scripts/wayland/autostart" "$pkgdir/etc/alcard/labwc-shell/autostart"
 }
 sha512sums="
-b6aa7e1d4fe81831cd2a09727c5e53c86bfeaf6551b3513777a5b5c9123a32494a40edac5b64f228a7dc2be73b8fc40e3b8de9ffcfec57da7c4a3b0fda345012  alcard-session-295fa9c97c6797dcf136a4d0f2bb9c7b24666b4e.tar
-adbaba14bb437438173df02fbda65c5677c7afc83fb71724ca7d09278950e6577fca01a242073e200071b23a33f112953db26d019c297c69b89b40d09439ab48  alcairn-libs-1f300cfe30bf0db636458c219e7abb087abff793.tar
+5d2d4c5757faa9c689f03d71d191b58be401262a66d8a9bdd5a5a9c6b22ba7f96e32109135417ba8c5082b6038464fc771f9b0c688ef42563ecdc6b6f50dd730  alcard-session-35ebb8ecd253c044ddecab5b6e67c3d0fad84087.tar
+e96a262a3a9ed22ed73d121db6dd3a23c36e781fdc94ee2e65ace42d02db2cebccb5ded77e350c02b14a76d53960ebea3e89a86e2bbd5e6f2d5083be4e6d9229  alcairn-libs-ee0e0fe6ca3739d998b0236b755549824a9c7973.tar
 "

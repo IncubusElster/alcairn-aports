@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 pkgname=alcard-lock
 pkgver=0.1.0
-pkgrel=9
+pkgrel=10
 pkgdesc="Alcard compositor session locker with current-user PAM authentication"
 url="https://github.com/IncubusElster/alcard"
 arch="aarch64"
@@ -10,8 +10,8 @@ license="GPL-3.0-or-later"
 depends="linux-pam libxkbcommon"
 makedepends="cargo pkgconf libxkbcommon-dev linux-pam-dev"
 options="!strip net"
-_commit=23853b5626ed2316cf6224d5d148dfd5de0928b1
-_libs=1f300cfe30bf0db636458c219e7abb087abff793
+_commit=91aaa290a427419ef6975d020d9dcc6f401d65e5
+_libs=ee0e0fe6ca3739d998b0236b755549824a9c7973
 source="alcard-lock-$_commit.tar alcairn-libs-$_libs.tar"
 builddir="$srcdir/alcard-lock-$_commit"
 _target="${CARGO_TARGET_DIR:-$builddir/target}"
@@ -40,6 +40,6 @@ package() {
     install -Dm644 "$builddir/data/alcard-lock.alpine" "$pkgdir/etc/pam.d/alcard-lock"
 }
 sha512sums="
-d6e2192bfdd860716b7e4a75e59a89e386c79f4109c398bd5f208b031d3b4310a0ccd90d640a7dff92bcaa7f2dc148a8dd37be9151b85db92d9fee1ad9101917  alcard-lock-23853b5626ed2316cf6224d5d148dfd5de0928b1.tar
-adbaba14bb437438173df02fbda65c5677c7afc83fb71724ca7d09278950e6577fca01a242073e200071b23a33f112953db26d019c297c69b89b40d09439ab48  alcairn-libs-1f300cfe30bf0db636458c219e7abb087abff793.tar
+8c0434eb5b0176c3a59017f81a0793fb965784b1bfb59026d8d195c3ee148bcd0ac3fa9631f7cf2b087ee6c06b423f6c7b45b4191aa1110818fa4136d42f687b  alcard-lock-91aaa290a427419ef6975d020d9dcc6f401d65e5.tar
+e96a262a3a9ed22ed73d121db6dd3a23c36e781fdc94ee2e65ace42d02db2cebccb5ded77e350c02b14a76d53960ebea3e89a86e2bbd5e6f2d5083be4e6d9229  alcairn-libs-ee0e0fe6ca3739d998b0236b755549824a9c7973.tar
 "
