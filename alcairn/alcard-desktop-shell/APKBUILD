@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 pkgname=alcard-desktop-shell
 pkgver=0.1.0
-pkgrel=39
+pkgrel=40
 pkgdesc="Alcard Shell login session with polkit, locker and Foot fallback"
 url="https://github.com/IncubusElster/alcard"
 arch="aarch64"
@@ -10,7 +10,7 @@ depends="xdg-desktop-portal xdg-document-portal flatpak alcard-shell=0.1.0-r25 a
 replaces="alcard-desktop-minimal"
 makedepends="cargo pkgconf"
 options="!strip net"
-_commit=d4ed03a196f79e3a0628073a32e6aa921e6b9bf2
+_commit=511b5d95c8597587dc01296b74dcc1b0866c279a
 _libs=1f300cfe30bf0db636458c219e7abb087abff793
 source="alcard-session-$_commit.tar alcairn-libs-$_libs.tar"
 builddir="$srcdir/alcard-session-$_commit"
@@ -63,6 +63,6 @@ package() {
     install -Dm755 "$builddir/scripts/wayland/autostart" "$pkgdir/etc/alcard/labwc-shell/autostart"
 }
 sha512sums="
-bef746a53a660b8f4da39f7ecac16c0805ed1e0ebadc847aaa7b4c252236fa4038bf84e723419981f0ae73d71f5ce87e28d960d738288923c1ef0183dfea8563  alcard-session-d4ed03a196f79e3a0628073a32e6aa921e6b9bf2.tar
+3336a4d989d8a693f3aaca3ad18bb5e221eccee531a185815cbcb8e295ee9b57cd2dde007410110f9ecda541a4daeda42d18ddc3de947aa66c64150801fb5231  alcard-session-511b5d95c8597587dc01296b74dcc1b0866c279a.tar
 adbaba14bb437438173df02fbda65c5677c7afc83fb71724ca7d09278950e6577fca01a242073e200071b23a33f112953db26d019c297c69b89b40d09439ab48  alcairn-libs-1f300cfe30bf0db636458c219e7abb087abff793.tar
 "
