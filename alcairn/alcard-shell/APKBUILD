@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 pkgname=alcard-shell
 pkgver=0.1.0
-pkgrel=26
+pkgrel=27
 pkgdesc="Alcard compact Wayland application shell"
 url="https://github.com/IncubusElster/alcard"
 arch="aarch64"
@@ -9,7 +9,7 @@ license="GPL-3.0-or-later"
 depends="alcard-hello>=0.1.0-r30 libxkbcommon wireplumber pipewire-tools networkmanager-cli bluez dbus>=1.16.2 polkit-elogind"
 makedepends="cargo pkgconf libxkbcommon-dev"
 options="!strip net"
-_commit=daf9d18b7b9e841d5faa6a54fd2123a28ff83ed9
+_commit=db09c8dafa68848d1ce28a7c1839816e8a17866b
 _libs=ee0e0fe6ca3739d998b0236b755549824a9c7973
 source="alcard-shell-$_commit.tar alcairn-libs-$_libs.tar"
 builddir="$srcdir/alcard-shell-$_commit"
@@ -46,6 +46,6 @@ package() {
     install -Dm644 "$builddir/data/org.alcard.radio.policy" "$pkgdir/usr/share/polkit-1/actions/org.alcard.radio.policy"
 }
 sha512sums="
-d5fbd31e0aa6f5c1428d8e0bf195a9b2ee4f6db282f956900230bcfc3f9fd87a5ff12966bdf756a68582d9c897705beb3dd1e28e32dabbcfbd8049e33d727885  alcard-shell-daf9d18b7b9e841d5faa6a54fd2123a28ff83ed9.tar
+dd7c14f489a118958e17b11be3cfd0466372f395490e50b480b0c3258f49d540a61f36401a49af1632ae142bb86b41b1752b0cd1148d048f2ed503605c0e35b1  alcard-shell-db09c8dafa68848d1ce28a7c1839816e8a17866b.tar
 e96a262a3a9ed22ed73d121db6dd3a23c36e781fdc94ee2e65ace42d02db2cebccb5ded77e350c02b14a76d53960ebea3e89a86e2bbd5e6f2d5083be4e6d9229  alcairn-libs-ee0e0fe6ca3739d998b0236b755549824a9c7973.tar
 "

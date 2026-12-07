@@ -1,0 +1,25 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+pkgname=alcairn-atomic-init
+pkgver=0.1.0
+pkgrel=0
+pkgdesc="Alpine mkinitfs policy for Alcairn OSTree deployments"
+url="https://github.com/IncubusElster/alcairn"
+arch="noarch"
+license="GPL-3.0-or-later"
+options="!strip"
+_commit=46fbbe6f5e7b4246392fcfe856778dbfad1712b2
+source="alcairn-$_commit.tar"
+builddir="$srcdir/alcairn-$_commit"
+makedepends="mkinitfs patch"
+
+check() {
+    patch --fuzz=0 -o "$builddir/test-init" /usr/share/mkinitfs/initramfs-init < initramfs/initramfs-init.patch
+    sh -n "$builddir/test-init"
+}
+
+package() {
+    install -Dm644 initramfs/initramfs-init.patch "$pkgdir/usr/lib/apk-ostree/initramfs-init.patch"
+}
+sha512sums="
+6bf1eacd58bff57ac9f488b81ed994b7d92e2a7cce87ebe01bf0fed114a82b82106793dc478cf430a64f36a6a71e2f557a32b30268c0df308f0e70f29dd0e06d  alcairn-46fbbe6f5e7b4246392fcfe856778dbfad1712b2.tar
+"
