@@ -9,8 +9,8 @@ license="GPL-3.0-or-later"
 depends="alcard-hello=0.1.0-r41 libxkbcommon sdl2 polkit-elogind"
 makedepends="cargo pkgconf libxkbcommon-dev sdl2-dev"
 options="!strip net"
-_commit=a3a355fe3d12072efb2789b05ff428b3e7579cd9
-_libs=de73bce6dfead4d32b40a928fabeba05b6915b26
+_commit=c8d653570f9c4958418fd35edca0176323d6b277
+_libs=a75bc5c2226b48904f517bc69075a4d67b18278c
 source="alcard-settings-$_commit.tar alcairn-libs-$_libs.tar"
 builddir="$srcdir/alcard-settings-$_commit"
 _target="${CARGO_TARGET_DIR:-$builddir/target}"
@@ -33,6 +33,6 @@ package() {
     install -Dm755 "$_target/release/alcard-settings-gui" "$pkgdir/usr/bin/alcard-settings-gui"
 }
 sha512sums="
-c2517ea0f3ef3d1f07f887d930cb811f90f017514c998b5b9b5a0831c4d94b7ddde8156b9b71af1813539d6f4736b6de8b9276d433c51e993f3a0f56bb0f1f99  alcard-settings-a3a355fe3d12072efb2789b05ff428b3e7579cd9.tar
-0a873638eb62e6a8dc027c2f54a31d1c5083f01c795e479a9dae47d937c609415834b337eeec4f3d2142462fb4ab7d1d5c3e7f726ee306eb56f97df12052cdbb  alcairn-libs-de73bce6dfead4d32b40a928fabeba05b6915b26.tar
+893a287558b74aea692858e820afb08392a236141880014ef16d38ae309850084de40d549ca0f722c49885ce4b03ed94cb68405df9e8927df0260ca4bf0b970a  alcard-settings-c8d653570f9c4958418fd35edca0176323d6b277.tar
+807aab0b2870bcd865fa46b6828231ed65d48cc1db85418c01a9668ae5353e0694594dcb6d7070fea957784d99e2ba6f77b9e675c1d36d98221b5a9f53ef990a  alcairn-libs-a75bc5c2226b48904f517bc69075a4d67b18278c.tar
 "
