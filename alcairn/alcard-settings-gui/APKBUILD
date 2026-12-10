@@ -1,16 +1,16 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 pkgname=alcard-settings-gui
 pkgver=0.1.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Graphical Cardputer settings for Alcard Shell"
 url="https://github.com/IncubusElster/alcard-settings"
 arch="aarch64"
 license="GPL-3.0-or-later"
-depends="alcard-hello=0.1.0-r39 libxkbcommon sdl2 polkit-elogind"
+depends="alcard-hello=0.1.0-r40 libxkbcommon sdl2 polkit-elogind"
 makedepends="cargo pkgconf libxkbcommon-dev sdl2-dev"
 options="!strip net"
-_commit=eca0a7ab705b0cf5ebb0705341419b10003e0825
-_libs=f8d2c6696c1d0f620398d78f191b7b0c0cf4b001
+_commit=67d22a10ffedd4137b21b47802c05d2856acbf9c
+_libs=af83003fb6bd71b26513c225df88e97fe11f977d
 source="alcard-settings-$_commit.tar alcairn-libs-$_libs.tar"
 builddir="$srcdir/alcard-settings-$_commit"
 _target="${CARGO_TARGET_DIR:-$builddir/target}"
@@ -33,6 +33,6 @@ package() {
     install -Dm755 "$_target/release/alcard-settings-gui" "$pkgdir/usr/bin/alcard-settings-gui"
 }
 sha512sums="
-73f58b5cd3f95aac79f68adc938cd817c1ebb9376fdaff3e69662b1fc61f802da929deb7582ff536f9103e2114f287276a4def7fc016853452bf7cd2ed3d625b  alcard-settings-eca0a7ab705b0cf5ebb0705341419b10003e0825.tar
-faed62e9d007b1dcd4c53772aa2ab932ecee5169bb39a2dfa58eb7bc33e1f77224625e2c4e60b23eba8695284ea27aec744813df0a27f6ca5e574a7b51714b58  alcairn-libs-f8d2c6696c1d0f620398d78f191b7b0c0cf4b001.tar
+edce8566bf2aff72d27e6abcc282e605dcf68a27cd229ae4dfb141bac541bbd272f19708ded1753e8adc853a8debd44a620a68c68d19a81d1a9951e8b1b3daad  alcard-settings-67d22a10ffedd4137b21b47802c05d2856acbf9c.tar
+fb09e3e03d1a5de01a4e1c7b38a429c37d15b0a49f1146f526a5464236227121e74bd1c7505f90ce6468d8a37fbf9f023325536b40e6404bc077fe077bf4810e  alcairn-libs-af83003fb6bd71b26513c225df88e97fe11f977d.tar
 "
