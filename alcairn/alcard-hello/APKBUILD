@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 pkgname=alcard-hello
 pkgver=0.1.0
-pkgrel=41
+pkgrel=42
 pkgdesc="Alcard firstboot TUI and local account setup backend"
 url="https://github.com/IncubusElster/alcard"
 arch="aarch64"
@@ -11,7 +11,7 @@ replaces="alcard-shell<0.1.0-r9 bluez"
 install="$pkgname.post-upgrade"
 makedepends="cargo pkgconf"
 options="!strip net"
-_commit=c8d653570f9c4958418fd35edca0176323d6b277
+_commit=b8c4bd54f1906138aee0b738da1f0511187b845e
 _libs=a75bc5c2226b48904f517bc69075a4d67b18278c
 source="alcard-settings-$_commit.tar alcairn-libs-$_libs.tar"
 builddir="$srcdir/alcard-settings-$_commit"
@@ -64,6 +64,6 @@ package() {
     install -Dm644 "$builddir/scripts/pam/alcard-greetd.alpine" "$pkgdir/etc/pam.d/alcard-greetd"
 }
 sha512sums="
-893a287558b74aea692858e820afb08392a236141880014ef16d38ae309850084de40d549ca0f722c49885ce4b03ed94cb68405df9e8927df0260ca4bf0b970a  alcard-settings-c8d653570f9c4958418fd35edca0176323d6b277.tar
+f36f5fd87dab83cff53d1595106015e97d98ed9096b8f63385623a40f989f221181d0c9be1eb02acfb64d60e81e062387e8a4be7b3f5bc23c8128cc52e79ccf9  alcard-settings-b8c4bd54f1906138aee0b738da1f0511187b845e.tar
 807aab0b2870bcd865fa46b6828231ed65d48cc1db85418c01a9668ae5353e0694594dcb6d7070fea957784d99e2ba6f77b9e675c1d36d98221b5a9f53ef990a  alcairn-libs-a75bc5c2226b48904f517bc69075a4d67b18278c.tar
 "
