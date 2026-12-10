@@ -1,0 +1,94 @@
+--- a/rust/crates/alcard-settings-core/src/settings/atomic.rs
++++ b/rust/crates/alcard-settings-core/src/settings/atomic.rs
+@@ -32,9 +32,9 @@
+     ) -> io::Result<&'static str> {
+         let proxy = zbus::block_on(proxy()).map_err(io::Error::other)?;
+         let args = match self {
+-            Self::Check => vec!["upgrade", "--check"],
+-            Self::Install => vec!["upgrade"],
+-            Self::InstallAndReboot => vec!["upgrade", "--reboot"],
++            Self::Check => vec!["system-update", "--check"],
++            Self::Install => vec!["system-update"],
++            Self::InstallAndReboot => vec!["system-update", "--reboot"],
+         };
+         let id: String = zbus::block_on(proxy.call("Start", &(args,))).map_err(io::Error::other)?;
+         loop {
+@@ -83,7 +83,7 @@
+ 
+ fn progress_text(locale: Locale, phase: Option<&str>, transfer: &Value) -> String {
+     let key = match phase {
+-        Some("Checking release metadata") => "s.os_check",
++        Some("Checking release metadata") => "s.os_metadata",
+         Some("Downloading system content" | "Downloading APK packages") => "s.os_downloading",
+         Some(
+             "Preparing next deployment"
+@@ -95,8 +95,14 @@
+     };
+     let mut message = tr(locale, key).to_owned();
+     if let Some(bytes) = transfer["bytes"].as_u64() {
+-        message.push_str(&format!("\n{:.1} MiB", bytes as f64 / 1048576.0));
+-        if let Some(total) = transfer["delta_bytes"].as_u64().filter(|n| *n > 0) {
++        if bytes < 1024 {
++            message.push_str(&format!("\n{bytes} B"));
++        } else if bytes < 1048576 {
++            message.push_str(&format!("\n{} KiB", bytes / 1024));
++        } else {
++            message.push_str(&format!("\n{:.1} MiB", bytes as f64 / 1048576.0));
++        }
++        if let Some(total) = transfer["delta_bytes"].as_u64().filter(|n| *n > 0 && phase == Some("Downloading system content")) {
+             message.push_str(&format!(" (Δ {:.1} MiB)", total as f64 / 1048576.0));
+         }
+     }
+--- a/rust/crates/alcard-settings-core/src/unit_tests/atomic.rs
++++ b/rust/crates/alcard-settings-core/src/unit_tests/atomic.rs
+@@ -25,7 +25,7 @@
+     let transfer = json!({"bytes": 1048576, "delta_bytes":0});
+     assert!(!progress_text(Locale::En, None, &transfer).contains('Δ'));
+     assert!(
+-        progress_text(Locale::Ru, None, &json!({"bytes":0,"delta_bytes":2097152}))
++        progress_text(Locale::Ru, Some("Downloading system content"), &json!({"bytes":0,"delta_bytes":2097152}))
+             .contains("Δ 2.0 MiB")
+     );
+ }
+@@ -49,3 +49,11 @@
+         None
+     );
+ }
++
++#[test]
++fn bridge_check_shows_bytes_before_one_kibibyte() {
++    let phase = Some("Checking release metadata");
++    let transfer = json!({"bytes":546,"delta_bytes":1024});
++    assert_eq!(progress_text(Locale::En, phase, &transfer), "Checking release metadata\n546 B");
++    assert_eq!(delta_percent(phase, &transfer), None);
++}
+--- a/rust/crates/alcard-l10n/locales/en.json
++++ b/rust/crates/alcard-l10n/locales/en.json
+@@ -215,6 +215,7 @@
+   "s.cancelled": "Cancelled",
+   "s.cancel_nav": "Esc / 8 Cancel",
+   "s.os_updates": "OS updates",
++  "s.os_metadata": "Checking release metadata",
+   "s.os_check": "Check for updates",
+   "s.os_booted": "Running",
+   "s.os_next": "Next boot",
+--- a/rust/crates/alcard-l10n/locales/ru.json
++++ b/rust/crates/alcard-l10n/locales/ru.json
+@@ -215,6 +215,7 @@
+   "s.cancelled": "Отменено",
+   "s.cancel_nav": "Esc / 8 Отмена",
+   "s.os_updates": "Обновления ОС",
++  "s.os_metadata": "Проверка метаданных выпуска",
+   "s.os_check": "Проверить обновления",
+   "s.os_booted": "Загружена",
+   "s.os_next": "Следующая загрузка",
+--- a/rust/crates/alcard-l10n/locales/es.json
++++ b/rust/crates/alcard-l10n/locales/es.json
+@@ -215,6 +215,7 @@
+   "s.cancelled": "Cancelado",
+   "s.cancel_nav": "Esc / 8 Cancelar",
+   "s.os_updates": "Actualizaciones del SO",
++  "s.os_metadata": "Verificando metadatos",
+   "s.os_check": "Buscar actualizaciones",
+   "s.os_booted": "En uso",
+   "s.os_next": "Próximo arranque",

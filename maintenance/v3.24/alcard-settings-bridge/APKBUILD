@@ -1,0 +1,36 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+pkgname=alcard-settings-bridge
+pkgver=3.24.4
+pkgrel=0
+pkgdesc="One-time Settings frontend for the Alcard 3.24.4-rc13 transition"
+url="https://github.com/IncubusElster/alcard"
+arch="aarch64"
+license="GPL-3.0-or-later"
+makedepends="cargo pkgconf"
+options="net !strip"
+_commit=c5d1c43616358b74e22eaf27ae087650325225a5
+# git -c tar.umask=0022 archive --format=tar --prefix="alcard-$_commit/" -o "alcard-$_commit.tar" "$_commit" rust
+source="alcard-$_commit.tar bridge-settings.patch"
+builddir="$srcdir/alcard-$_commit/rust"
+
+prepare() {
+    cd "$srcdir/alcard-$_commit"
+    patch -p1 -i "$srcdir/bridge-settings.patch"
+}
+
+build() {
+    cargo build --locked --release -p alcard-settings
+}
+
+check() {
+    cargo test --locked -p alcard-settings-core bridge_check_shows_bytes_before_one_kibibyte
+}
+
+package() {
+    install -Dm755 "${CARGO_TARGET_DIR:-target}/release/alcard-settings" "$pkgdir/usr/bin/alcard-settings-bridge"
+}
+
+sha512sums="
+b11732a9adf7d589ec975cf8320b66ab72b2c7972ebdb901591fc3232671c7430ef4d16d283fc2a60ce8b4e7bbe1104f7c73215932f7d721d8fedcb9da41e623  alcard-c5d1c43616358b74e22eaf27ae087650325225a5.tar
+3e7b345a46c40e7bda904903d268ff2dd7c0f0539e4964170d4f0ccf92b7782aaa7209dca1a7e9f9c7a24d1bb24ab9951dcc823d6d1ec7339dad223e7ddfe77d  bridge-settings.patch
+"
