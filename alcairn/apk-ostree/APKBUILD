@@ -1,15 +1,15 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 pkgname=apk-ostree
 pkgver=0.1.0
-pkgrel=22
-pkgdesc="Atomic Alpine deployment management for Alcard"
-url="https://github.com/IncubusElster/alcard"
+pkgrel=23
+pkgdesc="Atomic Alpine deployment management with optional platform boot integration"
+url="https://github.com/IncubusElster/apk-ostree"
 arch="aarch64"
 license="GPL-3.0-or-later"
 depends="ostree apk-tools openrc dbus dbus-daemon-launch-helper patch mkinitfs cpio bubblewrap coreutils util-linux curl"
 makedepends="cargo pkgconf"
 options="!strip net"
-_commit=3e31090a6be0b9a03178cde9a91b8b881ea0f08b
+_commit=3ea4b4307341cd2cd4ea29ab6ff204b830a37d39
 source="apk-ostree-$_commit.tar"
 builddir="$srcdir/apk-ostree-$_commit"
 _target="${CARGO_TARGET_DIR:-$builddir/target}"
@@ -35,5 +35,5 @@ package() {
     install -Dm755 "$_target/release/apk-ostree" "$pkgdir/usr/bin/apk-ostree"
 }
 sha512sums="
-fb4ebefa06979c8622255f03af20048e758fb31a2770c22adfc25f39811918851b96caf9401510f002959d1666feca4c7de0b2991e0f416cc7b5fc8b2c37af4d  apk-ostree-3e31090a6be0b9a03178cde9a91b8b881ea0f08b.tar
+db98fa6c059fc48b4be208b8bc98e2a591c7390a73c384709aea9ff437ebd7378ef343025ccb09446ecac60c76cd75d78f8d042332a5a0e14005948402f5a81a  apk-ostree-3ea4b4307341cd2cd4ea29ab6ff204b830a37d39.tar
 "
