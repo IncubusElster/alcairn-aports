@@ -9,7 +9,7 @@ license="GPL-3.0-or-later"
 depends="glib libxkbcommon sdl2"
 makedepends="cargo pkgconf glib-dev libxkbcommon-dev sdl2-dev"
 options="!strip net"
-_commit=27f21339ca83da3a9e06ce1891dee05a7785e5da
+_commit=508d13ec190c845773361db1512bdb23213d74af
 _libs=a75bc5c2226b48904f517bc69075a4d67b18278c
 source="alcard-files-$_commit.tar alcairn-libs-$_libs.tar"
 builddir="$srcdir/alcard-files-$_commit"
@@ -34,6 +34,6 @@ package() {
     install -Dm644 data/alcard-files.desktop "$pkgdir/usr/share/applications/alcard-files.desktop"
 }
 sha512sums="
-2ee714c4a8b0b8eb631dab0081ceab1044022000b7e34a7f60f97b2d1cc73f454792d0eeb96a3575ec406f98289c5963938267015a7cbfd831fd77bfb5d4bed9  alcard-files-27f21339ca83da3a9e06ce1891dee05a7785e5da.tar
+4fc3c859e714cf4bc243ab1774f91f26a93a5a878ba7bcb3566b82f5cb37d62aaec00d7608672a5b0f9c92af2c3fd0139746cdd8a4e7beefc03e81497e18a820  alcard-files-508d13ec190c845773361db1512bdb23213d74af.tar
 807aab0b2870bcd865fa46b6828231ed65d48cc1db85418c01a9668ae5353e0694594dcb6d7070fea957784d99e2ba6f77b9e675c1d36d98221b5a9f53ef990a  alcairn-libs-a75bc5c2226b48904f517bc69075a4d67b18278c.tar
 "
