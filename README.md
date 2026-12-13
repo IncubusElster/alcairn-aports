@@ -6,12 +6,12 @@ The `alcairn/` repository contains Alpine APKBUILDs for Camera, Shell, Settings/
 
 ## Build and sign
 
-The local directory passed to `prepare-sources.py` must contain the Git repositories named `alcard-session`, `alcairn-libs`, `alcard-camera`, `alcard-shell`, `alcard-settings`, `alcard-lock`, `alcard-polkit-agent`, and `apk-ostree`. Run the following commands from this checkout as an abuild user with configured signing keys. Python 3.11 or newer and Git are required to prepare the sources.
+The local directory passed to `prepare-sources.py` must contain the Git repositories named `alcard-session`, `alcairn-libs`, `alcard-camera`, `alcard-files`, `alcard-store`, `alcard-shell`, `alcard-settings`, `alcard-lock`, `alcard-polkit-agent`, and `apk-ostree`. Run the following commands from this checkout as an abuild user with configured signing keys. Python 3.11 or newer and Git are required to prepare the sources.
 
 ```sh
 python3 prepare-sources.py /path/to/source-repositories
 out=$(mktemp -d)
-for package in alcard-keys alcard-lock alcard-polkit-agent alcard-camera alcard-hello alcard-shell alcard-desktop-shell apk-ostree apk-ostree-oci; do
+for package in alcard-keys alcard-lock alcard-polkit-agent alcard-camera alcard-hello alcard-shell alcard-files alcard-settings-gui alcard-store alcard-desktop-shell apk-ostree apk-ostree-oci; do
     abuild -C "alcairn/$package" -P "$out" || exit 1
 done
 printf '%s\n' "$out/alcairn/aarch64"

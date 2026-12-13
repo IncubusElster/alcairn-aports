@@ -6,12 +6,12 @@
 
 ## Сборка и подпись
 
-Передайте `prepare-sources.py` локальный каталог с Git-репозиториями `alcard-session`, `alcairn-libs`, `alcard-camera`, `alcard-shell`, `alcard-settings`, `alcard-lock`, `alcard-polkit-agent` и `apk-ostree`. Выполните команды из этого репозитория под пользователем abuild с настроенными ключами подписи. Для подготовки исходников нужны Git и Python 3.11 или новее.
+Передайте `prepare-sources.py` локальный каталог с Git-репозиториями `alcard-session`, `alcairn-libs`, `alcard-camera`, `alcard-files`, `alcard-store`, `alcard-shell`, `alcard-settings`, `alcard-lock`, `alcard-polkit-agent` и `apk-ostree`. Выполните команды из этого репозитория под пользователем abuild с настроенными ключами подписи. Для подготовки исходников нужны Git и Python 3.11 или новее.
 
 ```sh
 python3 prepare-sources.py /path/to/source-repositories
 out=$(mktemp -d)
-for package in alcard-keys alcard-lock alcard-polkit-agent alcard-camera alcard-hello alcard-shell alcard-desktop-shell apk-ostree apk-ostree-oci; do
+for package in alcard-keys alcard-lock alcard-polkit-agent alcard-camera alcard-hello alcard-shell alcard-files alcard-settings-gui alcard-store alcard-desktop-shell apk-ostree apk-ostree-oci; do
     abuild -C "alcairn/$package" -P "$out" || exit 1
 done
 printf '%s\n' "$out/alcairn/aarch64"
