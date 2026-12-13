@@ -9,7 +9,7 @@ license="GPL-3.0-or-later"
 depends="flatpak flatpak-libs curl glib libxkbcommon eudev-libs"
 makedepends="cargo pkgconf glib-dev libxkbcommon-dev eudev-dev flatpak-dev"
 options="!strip net"
-_commit=afbe9aec679461189bd7cba4e27b1e81b85cebc0
+_commit=9e5f737cc5e65d8f21e69445ea788396abb27dd0
 _libs=3e1cf9aa11f889aefd0198eccf7403553d2e58f0
 source="alcard-store-$_commit.tar alcairn-libs-$_libs.tar"
 builddir="$srcdir/alcard-store-$_commit"
@@ -34,6 +34,6 @@ package() {
     install -Dm644 data/alcard-store.desktop "$pkgdir/usr/share/applications/alcard-store.desktop"
 }
 sha512sums="
-4f2217347cbd5ae719e3d28e7b9af091c2de8a43591414d242e34d6cea72d848f36786fd26bde6990aa5d5240c771fef390ce0dbadc57d0080caf8e7dc5d3e75  alcard-store-afbe9aec679461189bd7cba4e27b1e81b85cebc0.tar
+cb0022953069f02283875797b6415db113e51681bec166530f3ff62740070c53a5a2c75df6a0a5a6c96433c845fc3963bf043b1c7d7f260882cceee11d37bdc6  alcard-store-9e5f737cc5e65d8f21e69445ea788396abb27dd0.tar
 b3cda33757ef0f7a258b5ea9537e5ccf90d2555bcb9a49b4906b3761f8ac0cf97adf823cd3a1a788c3a43efb89579d31a96f848402603101426e20144c18e5ed  alcairn-libs-3e1cf9aa11f889aefd0198eccf7403553d2e58f0.tar
 "
