@@ -1,16 +1,16 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 pkgname=alcard-files
 pkgver=0.1.0
-pkgrel=3
+pkgrel=4
 pkgdesc="Keyboard-operated two-panel file manager for Alcard Shell"
 url="https://github.com/IncubusElster/alcard-files"
 arch="aarch64"
 license="GPL-3.0-or-later"
-depends="glib libxkbcommon eudev-libs bluez bluez-obexd udisks2 gvfs gvfs-fuse fuse3 gvfs-mtp libmtp-udev"
-makedepends="cargo pkgconf glib-dev libxkbcommon-dev eudev-dev"
+depends="glib libxkbcommon eudev-libs bluez bluez-libs bluez-obexd udisks2 gvfs gvfs-fuse fuse3 gvfs-mtp libmtp-udev"
+makedepends="cargo pkgconf glib-dev libxkbcommon-dev eudev-dev bluez-dev"
 options="!strip net"
-_commit=cc9709e2bf74f766fa15993e86c559e0f5e638d8
-_libs=90a3104eaa290ad95663b890c2f74f55599fada6
+_commit=2f8bce6e69dcf6761913c13a2e940481458abe9d
+_libs=3e1cf9aa11f889aefd0198eccf7403553d2e58f0
 source="alcard-files-$_commit.tar alcairn-libs-$_libs.tar"
 builddir="$srcdir/alcard-files-$_commit"
 _target="${CARGO_TARGET_DIR:-$builddir/target}"
@@ -22,6 +22,8 @@ prepare() {
 }
 
 build() {
+    ${CC:-cc} $CFLAGS vendor/alcairn-libs/rust/crates/alcard-bluetooth/tools/opp-channel.c \
+        -o opp-channel $LDFLAGS -lbluetooth
     cargo build --release --locked --target-dir "$_target"
 }
 
@@ -30,10 +32,11 @@ check() {
 }
 
 package() {
+    install -Dm755 opp-channel "$pkgdir/usr/libexec/alcard/opp-channel"
     install -Dm755 "$_target/release/alcard-files" "$pkgdir/usr/bin/alcard-files"
     install -Dm644 data/alcard-files.desktop "$pkgdir/usr/share/applications/alcard-files.desktop"
 }
 sha512sums="
-eeb9ffc79a878aca5d1738ccd45eb2350686edc313b6c9de5b6a3529fc57ceb41213d73cb7c31f7176745000b693bde44845bc4c89b6b94e00c719b420cc58ab  alcard-files-cc9709e2bf74f766fa15993e86c559e0f5e638d8.tar
-d3a371da9a222841df93de265083e59007a10fb240c14fa1d2e52ee5fa460d91c1a473513f3ddaa93e9eb382ec529f3016b485ba8227c27d29cb0fd4595c76d4  alcairn-libs-90a3104eaa290ad95663b890c2f74f55599fada6.tar
+a12e5dc4f21eba86ed845a59cc889caa262ebe7674ec2b903c8c8509953d5c17a1d42d1f3fa0ae872162f8132234acc4c9b0ee0b31ad8d9bd643fef5e0b2e5ad  alcard-files-2f8bce6e69dcf6761913c13a2e940481458abe9d.tar
+b3cda33757ef0f7a258b5ea9537e5ccf90d2555bcb9a49b4906b3761f8ac0cf97adf823cd3a1a788c3a43efb89579d31a96f848402603101426e20144c18e5ed  alcairn-libs-3e1cf9aa11f889aefd0198eccf7403553d2e58f0.tar
 "
