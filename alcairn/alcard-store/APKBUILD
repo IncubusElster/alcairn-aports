@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 pkgname=alcard-store
 pkgver=0.1.0
-pkgrel=0
+pkgrel=1
 pkgdesc="Handheld Flatpak application store for Alcard Shell"
 url="https://github.com/IncubusElster/alcard-store"
 arch="aarch64"
@@ -9,7 +9,7 @@ license="GPL-3.0-or-later"
 depends="flatpak flatpak-libs curl glib libxkbcommon eudev-libs"
 makedepends="cargo pkgconf glib-dev libxkbcommon-dev eudev-dev flatpak-dev"
 options="!strip net"
-_commit=9e5f737cc5e65d8f21e69445ea788396abb27dd0
+_commit=fc56a81eb0cd8aa1b6d7df184b1580aef4910641
 _libs=3e1cf9aa11f889aefd0198eccf7403553d2e58f0
 source="alcard-store-$_commit.tar alcairn-libs-$_libs.tar"
 builddir="$srcdir/alcard-store-$_commit"
@@ -34,6 +34,6 @@ package() {
     install -Dm644 data/alcard-store.desktop "$pkgdir/usr/share/applications/alcard-store.desktop"
 }
 sha512sums="
-cb0022953069f02283875797b6415db113e51681bec166530f3ff62740070c53a5a2c75df6a0a5a6c96433c845fc3963bf043b1c7d7f260882cceee11d37bdc6  alcard-store-9e5f737cc5e65d8f21e69445ea788396abb27dd0.tar
+626a2308dd8e0c38c5a0a4e821fc563e4e74683782cd7f54d74e25c84e1af5f4258ce5a92704885bedddb7bffb0ed56495a208e4b7b559a38153f0e46d7ab71e  alcard-store-fc56a81eb0cd8aa1b6d7df184b1580aef4910641.tar
 b3cda33757ef0f7a258b5ea9537e5ccf90d2555bcb9a49b4906b3761f8ac0cf97adf823cd3a1a788c3a43efb89579d31a96f848402603101426e20144c18e5ed  alcairn-libs-3e1cf9aa11f889aefd0198eccf7403553d2e58f0.tar
 "
