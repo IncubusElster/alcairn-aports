@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 pkgname=alcard-camera
 pkgver=0.1.0
-pkgrel=14
+pkgrel=15
 pkgdesc="Fullscreen Cardputer camera and gallery"
 url="https://github.com/IncubusElster/alcard"
 arch="aarch64"
@@ -10,7 +10,7 @@ depends="alsa-utils setpriv xdg-user-dirs pulseaudio-utils libcamera-raspberrypi
 replaces="alcard-shell<0.1.0-r15"
 makedepends="cargo pkgconf libxkbcommon-dev gstreamer-dev gst-plugins-base-dev"
 options="!strip net"
-_commit=de0c46a2452238eafda21617ffb175b25da62333
+_commit=1900f60f93d0c6a4035ba32c4b43973d56cbd76f
 _libs=ee0e0fe6ca3739d998b0236b755549824a9c7973
 source="alcard-camera-$_commit.tar alcairn-libs-$_libs.tar"
 builddir="$srcdir/alcard-camera-$_commit"
@@ -46,6 +46,6 @@ package() {
     install -Dm644 "$builddir/data/70-alcard-camera.rules" "$pkgdir/usr/lib/udev/rules.d/70-alcard-camera.rules"
 }
 sha512sums="
-c9dfc101171d378e8c46d68897190361989c0261215823e80092c0470799fb2dad5281b42d2ecfcf9741ddb67bc31c306deb02f1f5228812ff2a8d8cb590a74f  alcard-camera-de0c46a2452238eafda21617ffb175b25da62333.tar
+3b3db73288d09cfc51de8a651dde212fedfe0f773e7c8a2b19d3d018013540421e1000f4867ca537df91dcf206e7ba4ec308354f3e5042d4ad3a7b0b8cbeac3d  alcard-camera-1900f60f93d0c6a4035ba32c4b43973d56cbd76f.tar
 e96a262a3a9ed22ed73d121db6dd3a23c36e781fdc94ee2e65ace42d02db2cebccb5ded77e350c02b14a76d53960ebea3e89a86e2bbd5e6f2d5083be4e6d9229  alcairn-libs-ee0e0fe6ca3739d998b0236b755549824a9c7973.tar
 "
