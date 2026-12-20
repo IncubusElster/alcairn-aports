@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 pkgname=alcard-files
 pkgver=0.1.0
-pkgrel=4
+pkgrel=5
 pkgdesc="Keyboard-operated two-panel file manager for Alcard Shell"
 url="https://github.com/IncubusElster/alcard-files"
 arch="aarch64"
@@ -9,7 +9,7 @@ license="GPL-3.0-or-later"
 depends="glib libxkbcommon eudev-libs bluez bluez-libs bluez-obexd udisks2 gvfs gvfs-fuse fuse3 gvfs-mtp libmtp-udev"
 makedepends="cargo pkgconf glib-dev libxkbcommon-dev eudev-dev bluez-dev"
 options="!strip net"
-_commit=2f8bce6e69dcf6761913c13a2e940481458abe9d
+_commit=b07fef12c3bbc3b8a9b578356c0416842e481449
 _libs=3e1cf9aa11f889aefd0198eccf7403553d2e58f0
 source="alcard-files-$_commit.tar alcairn-libs-$_libs.tar"
 builddir="$srcdir/alcard-files-$_commit"
@@ -37,6 +37,6 @@ package() {
     install -Dm644 data/alcard-files.desktop "$pkgdir/usr/share/applications/alcard-files.desktop"
 }
 sha512sums="
-a12e5dc4f21eba86ed845a59cc889caa262ebe7674ec2b903c8c8509953d5c17a1d42d1f3fa0ae872162f8132234acc4c9b0ee0b31ad8d9bd643fef5e0b2e5ad  alcard-files-2f8bce6e69dcf6761913c13a2e940481458abe9d.tar
+abd739c432306d1bdf29150388091bd1cd364db9729eaa2ec4906aaaff25eca92d8384648300b7685d89a98149132f63bc9ecac2eac9dff78be56cfc87005526  alcard-files-b07fef12c3bbc3b8a9b578356c0416842e481449.tar
 b3cda33757ef0f7a258b5ea9537e5ccf90d2555bcb9a49b4906b3761f8ac0cf97adf823cd3a1a788c3a43efb89579d31a96f848402603101426e20144c18e5ed  alcairn-libs-3e1cf9aa11f889aefd0198eccf7403553d2e58f0.tar
 "

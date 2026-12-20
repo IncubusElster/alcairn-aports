@@ -2,7 +2,7 @@
 
 [Русский](README.ru.md)
 
-The `alcairn/` repository contains Alpine APKBUILDs for Camera, Shell, Settings/Hello, the PAM locker, the polkit agent, apk-ostree, its optional OCI helper, and the public Alcard keys. Build the applications on Alpine aarch64 with a native Rust toolchain, alpine-sdk and the development packages declared in each recipe. The Cardputer session package builds the file chooser and installs the session assets from the pinned alcard-session repository and its alcairn-libs revision. The key package is architecture-independent.
+The `alcairn/` repository contains Alpine APKBUILDs for Camera, Shell, Settings/Hello, the PAM locker, the polkit agent, apk-ostree, its optional OCI helper, and the public Alcard keys. Build the applications on Alpine aarch64 with a native Rust toolchain, alpine-sdk and the development packages declared in each recipe. The Cardputer session package supplies the XDG FileChooser backend and depends on a matching version of `alcard-files` for the Wayland dialog. The key package is architecture-independent.
 
 ## Build and sign
 

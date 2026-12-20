@@ -2,7 +2,7 @@
 
 [English](README.md)
 
-В `alcairn/` находятся рецепты Alpine для Camera, Shell, Settings/Hello, PAM Locker, агента polkit, apk-ostree, его OCI-помощника и публичных ключей Alcard. Приложения собираются в Alpine aarch64 с нативным Rust, alpine-sdk и пакетами разработки, указанными в рецептах. Пакет сеанса Cardputer собирает диалог выбора файлов и устанавливает файлы сеанса из закреплённых ревизий alcard-session и alcairn-libs. Пакет ключей имеет архитектуру noarch.
+В `alcairn/` находятся рецепты Alpine для Camera, Shell, Settings/Hello, PAM Locker, агента polkit, apk-ostree, его OCI-помощника и публичных ключей Alcard. Приложения собираются в Alpine aarch64 с нативным Rust, alpine-sdk и пакетами разработки, указанными в рецептах. Пакет сеанса Cardputer содержит обработчик XDG FileChooser и зависит от совместимой версии `alcard-files` с графическим диалогом Wayland. Пакет ключей имеет архитектуру noarch.
 
 ## Сборка и подпись
 

@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 pkgname=alcard-store
 pkgver=0.1.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Handheld Flatpak application store for Alcard Shell"
 url="https://github.com/IncubusElster/alcard-store"
 arch="aarch64"
@@ -9,7 +9,7 @@ license="GPL-3.0-or-later"
 depends="flatpak flatpak-libs curl glib libxkbcommon eudev-libs"
 makedepends="cargo pkgconf glib-dev libxkbcommon-dev eudev-dev flatpak-dev"
 options="!strip net"
-_commit=fc56a81eb0cd8aa1b6d7df184b1580aef4910641
+_commit=476e4b9ffdcdee1b8d9357bf14977a61ee5950d6
 _libs=3e1cf9aa11f889aefd0198eccf7403553d2e58f0
 source="alcard-store-$_commit.tar alcairn-libs-$_libs.tar"
 builddir="$srcdir/alcard-store-$_commit"
@@ -32,8 +32,13 @@ check() {
 package() {
     install -Dm755 "$_target/release/alcard-store" "$pkgdir/usr/bin/alcard-store"
     install -Dm644 data/alcard-store.desktop "$pkgdir/usr/share/applications/alcard-store.desktop"
+    local size icon
+    for size in 16 24; do
+        icon="${size}x${size}/apps/alcard-store.png"
+        install -Dm644 "data/icons/$icon" "$pkgdir/usr/share/icons/hicolor/$icon"
+    done
 }
 sha512sums="
-626a2308dd8e0c38c5a0a4e821fc563e4e74683782cd7f54d74e25c84e1af5f4258ce5a92704885bedddb7bffb0ed56495a208e4b7b559a38153f0e46d7ab71e  alcard-store-fc56a81eb0cd8aa1b6d7df184b1580aef4910641.tar
+bffb542754d009d28f3491b2ac64b29b5e9a976573acbeea6b564e08debf94d5c33f35a736c8515c5efab53ef414f4d03b1b8339bb0d6807abf71bb1aac7719b  alcard-store-476e4b9ffdcdee1b8d9357bf14977a61ee5950d6.tar
 b3cda33757ef0f7a258b5ea9537e5ccf90d2555bcb9a49b4906b3761f8ac0cf97adf823cd3a1a788c3a43efb89579d31a96f848402603101426e20144c18e5ed  alcairn-libs-3e1cf9aa11f889aefd0198eccf7403553d2e58f0.tar
 "
