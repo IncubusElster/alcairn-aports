@@ -9,7 +9,7 @@ license="GPL-3.0-or-later"
 depends="glib libxkbcommon eudev-libs bluez bluez-libs bluez-obexd udisks2 gvfs gvfs-fuse fuse3 gvfs-mtp libmtp-udev"
 makedepends="cargo pkgconf glib-dev libxkbcommon-dev eudev-dev bluez-dev"
 options="!strip net"
-_commit=d58a5ecfef501773c59502c5cd74f7c0a1021235
+_commit=37bc33d0a2a6bb8621537e22dfe21e027412a99b
 _libs=3e1cf9aa11f889aefd0198eccf7403553d2e58f0
 source="alcard-files-$_commit.tar alcairn-libs-$_libs.tar"
 builddir="$srcdir/alcard-files-$_commit"
@@ -37,6 +37,6 @@ package() {
     install -Dm644 data/alcard-files.desktop "$pkgdir/usr/share/applications/alcard-files.desktop"
 }
 sha512sums="
-7aa2832299c7bdefbdd3d08dbbd3a57f8760406646377639e806d2c211f10d3227f2f8cbcb1acf4267b5a2532d4bdb7bb5b6a68173115bf65cf15469e2f2bf6e  alcard-files-d58a5ecfef501773c59502c5cd74f7c0a1021235.tar
+b30bbd7ad7228f56cd79d5912e7ca9f24f9bb8229ca26032e7fda5b4cf620b71f0f91449595880bf58ee69e40f667420bd0981dff7ceaf5352113fd0a8c68e93  alcard-files-37bc33d0a2a6bb8621537e22dfe21e027412a99b.tar
 b3cda33757ef0f7a258b5ea9537e5ccf90d2555bcb9a49b4906b3761f8ac0cf97adf823cd3a1a788c3a43efb89579d31a96f848402603101426e20144c18e5ed  alcairn-libs-3e1cf9aa11f889aefd0198eccf7403553d2e58f0.tar
 "
