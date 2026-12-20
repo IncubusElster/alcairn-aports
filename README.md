@@ -4,6 +4,8 @@
 
 The `alcairn/` repository contains Alpine APKBUILDs for Camera, Shell, Settings/Hello, the PAM locker, the polkit agent, apk-ostree, its optional OCI helper, and the public Alcard keys. Build the applications on Alpine aarch64 with a native Rust toolchain, alpine-sdk and the development packages declared in each recipe. The Cardputer session package supplies the XDG FileChooser backend and depends on a matching version of `alcard-files` for the Wayland dialog. The key package is architecture-independent.
 
+The client recipe builds `/usr/libexec/apk-ostree/boot` with libostree and GLib, separately from the console executable. The OCI package depends on Cosign 3. A distribution must provision its own trusted Cosign public key in `/usr/lib/apk-ostree/cosign.pub` and keep the signing key outside the image. Recipe validation does not test installed deployments.
+
 ## Build and sign
 
 The local directory passed to `prepare-sources.py` must contain the Git repositories named `alcard-session`, `alcairn-libs`, `alcard-camera`, `alcard-files`, `alcard-store`, `alcard-shell`, `alcard-settings`, `alcard-lock`, `alcard-polkit-agent`, and `apk-ostree`. Run the following commands from this checkout as an abuild user with configured signing keys. Python 3.11 or newer and Git are required to prepare the sources.
