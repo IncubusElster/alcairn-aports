@@ -30,3 +30,5 @@ Select the source commit and check its lockfile. For an application using alcair
 ```sh
 git -C "$project" -c tar.umask=0022 archive --format=tar --prefix="$name-$commit/" "$commit" | sha512sum
 ```
+
+The apk-ostree recipes are canonical here. The client check runs Rust tests and exercises argument rejection and JSON status. The OCI recipe verifies the embedded glue checksums and tests malformed transfers against the built helper. These test binaries stay in the build directory. Run signed transport and boot tests separately in disposable systems.

@@ -1,15 +1,15 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 pkgname=apk-ostree
 pkgver=0.1.0
-pkgrel=27
+pkgrel=28
 pkgdesc="Atomic Alpine deployment management with optional platform boot integration"
 url="https://github.com/IncubusElster/apk-ostree"
-arch="aarch64"
+arch="aarch64 x86_64"
 license="GPL-3.0-or-later"
 depends="ostree apk-tools openrc dbus dbus-daemon-launch-helper patch mkinitfs cpio bubblewrap coreutils util-linux curl"
 makedepends="cargo pkgconf ostree-dev glib-dev build-base"
 options="!strip net"
-_commit=61b7001ddeda9c8d4c4350a99c58bebdc7ad7e4a
+_commit=0107c4f04f699b7be206049b885c8df8e4060891
 source="apk-ostree-$_commit.tar"
 builddir="$srcdir/apk-ostree-$_commit"
 _target="${CARGO_TARGET_DIR:-$builddir/target}"
@@ -23,7 +23,12 @@ build() {
 }
 
 check() {
+    unset CARGO_PROFILE_RELEASE_OPT_LEVEL CARGO_PROFILE_RELEASE_PANIC CARGO_PROFILE_RELEASE_CODEGEN_UNITS CARGO_PROFILE_RELEASE_LTO RUSTFLAGS
+    cargo test --release --locked --target-dir "$_target" -p apk-ostree
     "$_target/release/apk-ostree" --version
+    if "$_target/release/apk-ostree" --peer status; then return 1; fi
+    "$_target/release/apk-ostree" status --json | grep -q '"deployments"'
+    if ./boot invalid; then return 1; fi
 }
 
 package() {
@@ -37,5 +42,5 @@ package() {
     install -Dm755 "$_target/release/apk-ostree" "$pkgdir/usr/bin/apk-ostree"
 }
 sha512sums="
-676e162ac2bab05737451ff5cb9afca0536e84cf977bed7cbd26b2ad5c85fb4863d405c7f13d71fe8d13d647291e1a3e8096371a6e50b20635d57bb3aa9521e2  apk-ostree-61b7001ddeda9c8d4c4350a99c58bebdc7ad7e4a.tar
+6c7efc224befe136a00f28fb6633d3454f8003a5e8212ca4d1830578db9655f8ae11d567ef2a406b0627260fb74bac0da6824cbcf8b090bfc262dd5e5c61189e  apk-ostree-0107c4f04f699b7be206049b885c8df8e4060891.tar
 "
