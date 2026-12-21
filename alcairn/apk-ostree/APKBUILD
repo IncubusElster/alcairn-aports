@@ -9,7 +9,7 @@ license="GPL-3.0-or-later"
 depends="ostree apk-tools openrc dbus dbus-daemon-launch-helper patch mkinitfs cpio bubblewrap coreutils util-linux curl"
 makedepends="cargo pkgconf ostree-dev glib-dev build-base"
 options="!strip net"
-_commit=908bcaa6f34c13c8d87dbe8bff53525e83269654
+_commit=718712deb42454277e8da7b5c7cdbe70bac76d88
 source="apk-ostree-$_commit.tar"
 builddir="$srcdir/apk-ostree-$_commit"
 _target="${CARGO_TARGET_DIR:-$builddir/target}"
@@ -42,5 +42,5 @@ package() {
     install -Dm755 "$_target/release/apk-ostree" "$pkgdir/usr/bin/apk-ostree"
 }
 sha512sums="
-e2cceee1f06d1ddf169ff16da4ce107bfd1a28713b8e951423895af13f83edd99367495e5fb343fc0667f1313bad5e73bc60db3a4a2db207dced0cd38401288b  apk-ostree-908bcaa6f34c13c8d87dbe8bff53525e83269654.tar
+dc48fbeb132649d35d3e18f1f0b0b37a307296b3a84447dc82f45acfcb81028f80edce0b30718a30948d4c74b4c7d9c93c09db31e8f3a8282181b8a1cb5d2c7f  apk-ostree-718712deb42454277e8da7b5c7cdbe70bac76d88.tar
 "
